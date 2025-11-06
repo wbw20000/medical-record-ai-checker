@@ -1,0 +1,8 @@
+# Namespace for the application
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: medical-record-ai
+  labels:
+    name: medical-record-ai
+    environment: production

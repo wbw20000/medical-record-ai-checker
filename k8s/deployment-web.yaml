@@ -1,0 +1,66 @@
+# Next.js Web Deployment for Alibaba Cloud ACK
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medical-web
+  namespace: medical-record-ai
+  labels:
+    app: medical-web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: medical-web
+  template:
+    metadata:
+      labels:
+        app: medical-web
+    spec:
+      containers:
+      - name: web
+        image: registry.cn-hangzhou.aliyuncs.com/your-namespace/medical-web:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: PORT
+          value: "3000"
+        - name: NEXT_PUBLIC_API_URL
+          valueFrom:
+            configMapKeyRef:
+              name: medical-config
+              key: api-url
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: medical-web-service
+  namespace: medical-record-ai
+spec:
+  selector:
+    app: medical-web
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 3000
+  type: ClusterIP

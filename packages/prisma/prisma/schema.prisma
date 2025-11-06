@@ -1,0 +1,296 @@
+// Prisma Schema for Medical Record AI System
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 用户模型
+model User {
+  id        String   @id @default(cuid())
+  email     String?  @unique
+  phone     String?  @unique
+  name      String?
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sessions Session[]
+  feedbacks Feedback[]
+
+  @@map("users")
+}
+
+enum Role {
+  USER
+  DOCTOR
+  ADMIN
+}
+
+// 会话模型 - 支持匿名用户
+model Session {
+  id             String   @id @default(cuid())
+  userId         String?
+  deviceId       String   // hashed device id for anonymous users
+  status         SessionStatus @default(ACTIVE)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  expiresAt      DateTime?
+
+  user           User?    @relation(fields: [userId], references: [id])
+  patientProfile PatientProfile?
+  uploadedAssets UploadedAsset[]
+  analysisResults AnalysisResult[]
+
+  @@index([deviceId])
+  @@index([userId])
+  @@map("sessions")
+}
+
+enum SessionStatus {
+  ACTIVE
+  COMPLETED
+  EXPIRED
+}
+
+// 患者档案
+model PatientProfile {
+  id          String   @id @default(cuid())
+  sessionId   String   @unique
+  name        String?  // 可选,保护隐私
+  age         Int?
+  gender      Gender?
+  admissionDate DateTime?
+  dischargeDate DateTime?
+  department  String?
+  diagnosis   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  session     Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@map("patient_profiles")
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+// 上传的资料
+model UploadedAsset {
+  id          String   @id @default(cuid())
+  sessionId   String
+  type        AssetType
+  fileName    String
+  fileSize    Int
+  mimeType    String
+  storageKey  String   // S3/OSS key
+  uploadUrl   String?  // 预签名上传 URL
+  status      UploadStatus @default(PENDING)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  session     Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  normalizedRecords NormalizedRecord[]
+
+  @@index([sessionId])
+  @@map("uploaded_assets")
+}
+
+enum AssetType {
+  DISCHARGE_SUMMARY    // 出院记录
+  LAB_REPORT          // 检查报告
+  MEDICATION_LIST     // 用药清单
+  OTHER
+}
+
+enum UploadStatus {
+  PENDING
+  UPLOADING
+  COMPLETED
+  FAILED
+}
+
+// 规范化后的医疗记录
+model NormalizedRecord {
+  id          String   @id @default(cuid())
+  assetId     String
+  recordType  RecordType
+  rawText     String   // 原始文本
+  normalizedData Json  // 结构化数据
+  confidence  Float?   // OCR/解析置信度
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  asset       UploadedAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  ruleHits    RuleHit[]
+
+  @@index([assetId])
+  @@map("normalized_records")
+}
+
+enum RecordType {
+  DIAGNOSIS
+  MEDICATION
+  LAB_RESULT
+  PROCEDURE
+  CONSULTATION
+}
+
+// 规则命中记录
+model RuleHit {
+  id          String   @id @default(cuid())
+  recordId    String
+  ruleId      String   // 规则标识符
+  ruleVersion String   // 规则版本
+  severity    Severity
+  category    String   // 规则分类
+  title       String
+  description String
+  suggestion  String?
+  metadata    Json?    // 额外的上下文信息
+  createdAt   DateTime @default(now())
+
+  record      NormalizedRecord @relation(fields: [recordId], references: [id], onDelete: Cascade)
+  analysisResults AnalysisResultRuleHit[]
+
+  @@index([recordId])
+  @@index([ruleId])
+  @@map("rule_hits")
+}
+
+enum Severity {
+  CRITICAL  // 高危
+  WARNING   // 警告
+  INFO      // 信息
+}
+
+// LLM 生成内容
+model LLMGeneration {
+  id          String   @id @default(cuid())
+  sessionId   String?
+  type        GenerationType
+  prompt      String
+  response    String
+  modelName   String
+  tokenUsage  Json?    // {prompt: number, completion: number, total: number}
+  latencyMs   Int?
+  status      GenerationStatus @default(PENDING)
+  error       String?
+  createdAt   DateTime @default(now())
+
+  analysisResults AnalysisResult[]
+
+  @@index([sessionId])
+  @@index([type])
+  @@map("llm_generations")
+}
+
+enum GenerationType {
+  COMMUNICATION_TEMPLATE  // 沟通话术
+  RISK_EXPLANATION       // 风险解释
+  SUGGESTION_REFINEMENT  // 建议优化
+}
+
+enum GenerationStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+// 分析结果
+model AnalysisResult {
+  id          String   @id @default(cuid())
+  sessionId   String
+  generationId String?
+  status      AnalysisStatus @default(PROCESSING)
+  summary     Json     // 总体摘要
+  riskLevel   RiskLevel
+  completenessScore Float?
+  reportData  Json     // 完整报告数据
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  session     Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  generation  LLMGeneration? @relation(fields: [generationId], references: [id])
+  ruleHits    AnalysisResultRuleHit[]
+  shareCard   ShareCard?
+  feedbacks   Feedback[]
+
+  @@index([sessionId])
+  @@map("analysis_results")
+}
+
+// 多对多关系表
+model AnalysisResultRuleHit {
+  analysisResultId String
+  ruleHitId        String
+
+  analysisResult   AnalysisResult @relation(fields: [analysisResultId], references: [id], onDelete: Cascade)
+  ruleHit          RuleHit        @relation(fields: [ruleHitId], references: [id], onDelete: Cascade)
+
+  @@id([analysisResultId, ruleHitId])
+  @@map("analysis_result_rule_hits")
+}
+
+enum AnalysisStatus {
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum RiskLevel {
+  HIGH
+  MEDIUM
+  LOW
+  NONE
+}
+
+// 分享卡片
+model ShareCard {
+  id          String   @id @default(cuid())
+  resultId    String   @unique
+  shareToken  String   @unique
+  title       String
+  description String?
+  imageUrl    String?  // OG image URL
+  viewCount   Int      @default(0)
+  expiresAt   DateTime?
+  createdAt   DateTime @default(now())
+
+  result      AnalysisResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
+
+  @@index([shareToken])
+  @@map("share_cards")
+}
+
+// 反馈
+model Feedback {
+  id          String   @id @default(cuid())
+  resultId    String
+  userId      String?
+  rating      Int?     // 1-5 stars
+  comment     String?
+  feedbackType FeedbackType
+  isUseful    Boolean?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  result      AnalysisResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
+  user        User?    @relation(fields: [userId], references: [id])
+
+  @@index([resultId])
+  @@map("feedbacks")
+}
+
+enum FeedbackType {
+  USER_RATING      // 用户评分
+  DOCTOR_REVIEW    // 医生审核
+  ACCURACY_REPORT  // 准确性报告
+}

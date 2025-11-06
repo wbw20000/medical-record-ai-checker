@@ -1,0 +1,17 @@
+# ConfigMap for non-sensitive configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: medical-config
+  namespace: medical-record-ai
+data:
+  # OSS Configuration
+  oss-region: "cn-hangzhou"
+  oss-bucket: "medical-records-prod"
+
+  # API URL
+  api-url: "https://medical-ai.example.com/api"
+
+  # Application Settings
+  node-env: "production"
+  log-level: "info"

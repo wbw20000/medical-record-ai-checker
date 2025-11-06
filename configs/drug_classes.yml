@@ -1,0 +1,178 @@
+version: "1.0.0"
+drugs:
+  # 降压药
+  - id: drug-amlodipine
+    name: 苯磺酸氨氯地平
+    aliases:
+      - 氨氯地平
+      - 络活喜
+    class: 钙通道阻滞剂
+    subclass: 二氢吡啶类
+    indications:
+      - 高血压
+      - 冠心病
+    contraindications:
+      - 严重主动脉瓣狭窄
+    metadata:
+      commonDosage: 5-10mg qd
+
+  - id: drug-metoprolol
+    name: 美托洛尔
+    aliases:
+      - 倍他乐克
+    class: β受体阻滞剂
+    indications:
+      - 高血压
+      - 冠心病
+      - 心律失常
+    contraindications:
+      - 支气管哮喘
+      - 严重心动过缓
+    interactions:
+      - drug-class-calcium-channel-blocker  # 与某些钙通道阻滞剂合用需谨慎
+    metadata:
+      commonDosage: 25-100mg bid
+
+  # 降糖药
+  - id: drug-metformin
+    name: 二甲双胍
+    aliases:
+      - 格华止
+    class: 双胍类降糖药
+    indications:
+      - 2型糖尿病
+    contraindications:
+      - 严重肾功能不全
+      - 急性心肌梗死
+      - 严重感染
+    metadata:
+      commonDosage: 500-1000mg bid
+
+  - id: drug-insulin-glargine
+    name: 甘精胰岛素
+    aliases:
+      - 来得时
+    class: 长效胰岛素
+    indications:
+      - 1型糖尿病
+      - 2型糖尿病
+    metadata:
+      commonDosage: individualized
+
+  # 抗血小板药
+  - id: drug-aspirin
+    name: 阿司匹林
+    aliases:
+      - 拜阿司匹灵
+    class: 抗血小板药
+    subclass: 非甾体抗炎药
+    indications:
+      - 冠心病
+      - 脑卒中预防
+    contraindications:
+      - 活动性消化道出血
+      - 严重肝功能不全
+    interactions:
+      - drug-class-anticoagulant  # 与抗凝药合用增加出血风险
+      - drug-class-nsaid
+    metadata:
+      commonDosage: 100mg qd
+
+  - id: drug-clopidogrel
+    name: 氯吡格雷
+    aliases:
+      - 波立维
+    class: 抗血小板药
+    indications:
+      - 冠心病
+      - 脑卒中
+      - 外周动脉疾病
+    contraindications:
+      - 活动性出血
+    interactions:
+      - drug-class-anticoagulant
+      - drug-aspirin
+    metadata:
+      commonDosage: 75mg qd
+
+  # 质子泵抑制剂
+  - id: drug-omeprazole
+    name: 奥美拉唑
+    aliases:
+      - 洛赛克
+    class: 质子泵抑制剂
+    indications:
+      - 胃溃疡
+      - 十二指肠溃疡
+      - 反流性食管炎
+    metadata:
+      commonDosage: 20mg qd
+
+  # 他汀类
+  - id: drug-atorvastatin
+    name: 阿托伐他汀
+    aliases:
+      - 立普妥
+    class: 他汀类降脂药
+    indications:
+      - 高脂血症
+      - 冠心病
+    contraindications:
+      - 活动性肝病
+      - 妊娠
+    metadata:
+      commonDosage: 10-80mg qd
+
+  # NSAID
+  - id: drug-ibuprofen
+    name: 布洛芬
+    class: 非甾体抗炎药
+    subclass: NSAID
+    indications:
+      - 疼痛
+      - 发热
+      - 炎症
+    contraindications:
+      - 消化性溃疡
+      - 严重心功能不全
+      - 严重肾功能不全
+    interactions:
+      - drug-aspirin
+      - drug-class-anticoagulant
+    metadata:
+      commonDosage: 200-400mg tid
+
+  # 利尿剂
+  - id: drug-furosemide
+    name: 呋塞米
+    aliases:
+      - 速尿
+    class: 利尿剂
+    subclass: 袢利尿剂
+    indications:
+      - 心力衰竭
+      - 水肿
+      - 高血压
+    contraindications:
+      - 严重电解质紊乱
+      - 无尿
+    metadata:
+      commonDosage: 20-80mg qd
+
+  # 抗凝药
+  - id: drug-warfarin
+    name: 华法林
+    class: 抗凝药
+    indications:
+      - 房颤
+      - 深静脉血栓
+      - 人工瓣膜
+    contraindications:
+      - 活动性出血
+      - 妊娠
+    interactions:
+      - drug-aspirin
+      - drug-clopidogrel
+      - drug-class-nsaid
+    metadata:
+      commonDosage: individualized (INR监测)

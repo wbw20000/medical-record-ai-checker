@@ -1,0 +1,117 @@
+version: "1.0.0"
+terms:
+  # 心血管系统
+  - id: dx-hypertension
+    name: 高血压
+    aliases:
+      - 原发性高血压
+      - 高血压病
+    category: 心血管疾病
+    severity: warning
+    requiresConsultation:
+      - 心内科
+    contraindications:
+      - drug-class-nsaid  # 非甾体抗炎药可能升高血压
+    metadata:
+      icd10: I10
+
+  - id: dx-coronary-heart-disease
+    name: 冠心病
+    aliases:
+      - 冠状动脉粥样硬化性心脏病
+      - CHD
+    category: 心血管疾病
+    severity: critical
+    requiresConsultation:
+      - 心内科
+      - 心脏康复科
+    contraindications:
+      - drug-class-nsaid
+    metadata:
+      icd10: I25.1
+
+  # 呼吸系统
+  - id: dx-copd
+    name: 慢性阻塞性肺疾病
+    aliases:
+      - COPD
+      - 慢阻肺
+    category: 呼吸系统疾病
+    severity: warning
+    requiresConsultation:
+      - 呼吸内科
+    metadata:
+      icd10: J44
+
+  - id: dx-asthma
+    name: 支气管哮喘
+    aliases:
+      - 哮喘
+    category: 呼吸系统疾病
+    severity: warning
+    requiresConsultation:
+      - 呼吸内科
+    contraindications:
+      - drug-beta-blocker  # β受体阻滞剂可能诱发哮喘
+    metadata:
+      icd10: J45
+
+  # 内分泌系统
+  - id: dx-diabetes-type2
+    name: 2型糖尿病
+    aliases:
+      - 糖尿病
+      - T2DM
+    category: 内分泌疾病
+    severity: warning
+    requiresConsultation:
+      - 内分泌科
+      - 营养科
+    metadata:
+      icd10: E11
+
+  # 神经系统
+  - id: dx-stroke
+    name: 脑卒中
+    aliases:
+      - 中风
+      - 脑梗死
+      - 脑出血
+    category: 神经系统疾病
+    severity: critical
+    requiresConsultation:
+      - 神经内科
+      - 康复科
+    metadata:
+      icd10: I64
+
+  # 消化系统
+  - id: dx-gastric-ulcer
+    name: 胃溃疡
+    aliases:
+      - 消化性溃疡
+    category: 消化系统疾病
+    severity: warning
+    requiresConsultation:
+      - 消化内科
+    contraindications:
+      - drug-class-nsaid  # NSAID是溃疡的危险因素
+      - drug-class-steroid
+    metadata:
+      icd10: K25
+
+  # 肾脏疾病
+  - id: dx-chronic-kidney-disease
+    name: 慢性肾脏病
+    aliases:
+      - CKD
+      - 慢性肾功能不全
+    category: 肾脏疾病
+    severity: critical
+    requiresConsultation:
+      - 肾内科
+      - 营养科
+    contraindications:
+      - drug-class-nsaid  # NSAID对肾功能有影响
+    metadata:
+      icd10: N18

@@ -1,0 +1,203 @@
+version: "1.0.0"
+items:
+  # 心血管系统评估
+  - id: check-ecg
+    name: 心电图
+    category: 心血管评估
+    requiredFor:
+      - 心血管疾病
+      - 高血压
+      - 冠心病
+    priority: required
+    description: 心电图检查
+    rationale: 评估心脏电活动,发现心律失常、心肌缺血等
+
+  - id: check-echocardiography
+    name: 超声心动图
+    category: 心血管评估
+    requiredFor:
+      - 冠心病
+      - 心力衰竭
+      - 心脏瓣膜病
+    priority: recommended
+    description: 超声心动图检查
+    rationale: 评估心脏结构和功能
+
+  - id: check-cardiac-enzymes
+    name: 心肌酶谱
+    category: 心血管评估
+    requiredFor:
+      - 冠心病
+      - 急性心肌梗死
+    priority: required
+    description: 心肌酶谱检查
+    rationale: 评估心肌损伤
+
+  # 内分泌评估
+  - id: check-hba1c
+    name: 糖化血红蛋白
+    category: 内分泌评估
+    requiredFor:
+      - 内分泌疾病
+      - 2型糖尿病
+    priority: required
+    description: 糖化血红蛋白(HbA1c)检查
+    rationale: 反映近3个月平均血糖水平,评估血糖控制情况
+
+  - id: check-thyroid-function
+    name: 甲状腺功能
+    category: 内分泌评估
+    requiredFor:
+      - 内分泌疾病
+    priority: recommended
+    description: 甲状腺功能检查(TSH、T3、T4)
+    rationale: 评估甲状腺功能状态
+
+  # 肾功能评估
+  - id: check-egfr
+    name: 肾小球滤过率
+    category: 肾功能评估
+    requiredFor:
+      - 肾脏疾病
+      - 高血压
+      - 糖尿病
+    priority: required
+    description: 估算肾小球滤过率(eGFR)
+    rationale: 评估肾功能状态,指导用药
+
+  - id: check-urine-routine
+    name: 尿常规
+    category: 肾功能评估
+    requiredFor:
+      - 肾脏疾病
+      - 糖尿病
+    priority: required
+    description: 尿常规检查
+    rationale: 评估尿蛋白、尿糖等,早期发现肾脏病变
+
+  - id: check-urine-microalbumin
+    name: 尿微量白蛋白
+    category: 肾功能评估
+    requiredFor:
+      - 糖尿病
+      - 高血压
+    priority: recommended
+    description: 尿微量白蛋白检查
+    rationale: 早期发现糖尿病肾病
+
+  # 神经系统评估
+  - id: check-head-ct
+    name: 头颅CT
+    category: 神经系统评估
+    requiredFor:
+      - 神经系统疾病
+      - 脑卒中
+    priority: required
+    description: 头颅CT检查
+    rationale: 排除脑出血、梗死等
+
+  - id: check-head-mri
+    name: 头颅MRI
+    category: 神经系统评估
+    requiredFor:
+      - 神经系统疾病
+      - 脑卒中
+    priority: recommended
+    description: 头颅MRI检查
+    rationale: 更精确评估脑组织病变
+
+  - id: check-carotid-ultrasound
+    name: 颈动脉超声
+    category: 神经系统评估
+    requiredFor:
+      - 脑卒中
+      - 高血压
+    priority: recommended
+    description: 颈动脉超声检查
+    rationale: 评估颈动脉狭窄和斑块情况
+
+  # 消化系统评估
+  - id: check-gastroscopy
+    name: 胃镜
+    category: 消化系统评估
+    requiredFor:
+      - 消化系统疾病
+      - 胃溃疡
+    priority: required
+    description: 胃镜检查
+    rationale: 直接观察胃粘膜病变,必要时活检
+
+  - id: check-h-pylori
+    name: 幽门螺杆菌检测
+    category: 消化系统评估
+    requiredFor:
+      - 胃溃疡
+      - 十二指肠溃疡
+    priority: recommended
+    description: 幽门螺杆菌检测
+    rationale: 明确是否需要根除治疗
+
+  # 呼吸系统评估
+  - id: check-chest-xray
+    name: 胸部X线
+    category: 呼吸系统评估
+    requiredFor:
+      - 呼吸系统疾病
+    priority: required
+    description: 胸部X线检查
+    rationale: 评估肺部病变
+
+  - id: check-pulmonary-function
+    name: 肺功能检查
+    category: 呼吸系统评估
+    requiredFor:
+      - 呼吸系统疾病
+      - 慢性阻塞性肺疾病
+      - 支气管哮喘
+    priority: required
+    description: 肺功能检查
+    rationale: 评估肺功能状态,指导治疗
+
+  # 眼科评估
+  - id: check-fundus
+    name: 眼底检查
+    category: 眼科评估
+    requiredFor:
+      - 糖尿病
+      - 高血压
+    priority: recommended
+    description: 眼底检查
+    rationale: 早期发现糖尿病视网膜病变、高血压眼底病变
+
+  # 足部评估
+  - id: check-foot-exam
+    name: 足部检查
+    category: 足部评估
+    requiredFor:
+      - 糖尿病
+    priority: recommended
+    description: 足部检查(含神经病变筛查)
+    rationale: 早期发现糖尿病足风险
+
+  # 营养评估
+  - id: check-nutritional-assessment
+    name: 营养评估
+    category: 营养评估
+    requiredFor:
+      - 肾脏疾病
+      - 糖尿病
+      - 消化系统疾病
+    priority: recommended
+    description: 营养状况评估
+    rationale: 指导饮食管理和营养支持
+
+  # 康复评估
+  - id: check-rehabilitation-assessment
+    name: 康复功能评估
+    category: 康复评估
+    requiredFor:
+      - 脑卒中
+      - 骨折
+    priority: recommended
+    description: 康复功能评估
+    rationale: 评估功能障碍,制定康复计划

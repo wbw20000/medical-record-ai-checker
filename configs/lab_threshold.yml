@@ -1,0 +1,236 @@
+version: "1.0.0"
+thresholds:
+  # 血常规
+  - id: lab-wbc
+    name: 白细胞计数
+    unit: "10^9/L"
+    normalRange:
+      min: 3.5
+      max: 9.5
+    criticalRange:
+      min: 2.0
+      max: 20.0
+    gender: all
+    interpretation:
+      low: 白细胞减少,可能提示感染、免疫功能低下或骨髓抑制
+      normal: 白细胞计数正常
+      high: 白细胞增多,可能提示感染、炎症或血液系统疾病
+
+  - id: lab-hemoglobin-male
+    name: 血红蛋白
+    unit: g/L
+    normalRange:
+      min: 130
+      max: 175
+    criticalRange:
+      min: 60
+      max: 200
+    gender: male
+    interpretation:
+      low: 贫血
+      normal: 血红蛋白正常
+      high: 红细胞增多
+
+  - id: lab-hemoglobin-female
+    name: 血红蛋白
+    unit: g/L
+    normalRange:
+      min: 115
+      max: 150
+    criticalRange:
+      min: 60
+      max: 180
+    gender: female
+    interpretation:
+      low: 贫血
+      normal: 血红蛋白正常
+      high: 红细胞增多
+
+  - id: lab-platelet
+    name: 血小板计数
+    unit: "10^9/L"
+    normalRange:
+      min: 125
+      max: 350
+    criticalRange:
+      min: 50
+      max: 1000
+    gender: all
+    interpretation:
+      low: 血小板减少,出血风险增加
+      normal: 血小板计数正常
+      high: 血小板增多,血栓风险可能增加
+
+  # 肝功能
+  - id: lab-alt
+    name: 丙氨酸氨基转移酶
+    unit: U/L
+    normalRange:
+      min: 7
+      max: 40
+    criticalRange:
+      max: 400
+    gender: all
+    interpretation:
+      low: ALT偏低(较少见)
+      normal: 肝功能正常
+      high: 肝功能异常,可能提示肝细胞损伤
+
+  - id: lab-ast
+    name: 天门冬氨酸氨基转移酶
+    unit: U/L
+    normalRange:
+      min: 13
+      max: 35
+    criticalRange:
+      max: 400
+    gender: all
+    interpretation:
+      low: AST偏低(较少见)
+      normal: 正常
+      high: 异常,可能提示肝脏、心脏或肌肉损伤
+
+  - id: lab-total-bilirubin
+    name: 总胆红素
+    unit: μmol/L
+    normalRange:
+      min: 3.4
+      max: 17.1
+    criticalRange:
+      max: 171
+    gender: all
+    interpretation:
+      normal: 胆红素正常
+      high: 胆红素升高,可能提示黄疸、肝功能异常或胆道疾病
+
+  # 肾功能
+  - id: lab-creatinine-male
+    name: 血肌酐
+    unit: μmol/L
+    normalRange:
+      min: 57
+      max: 111
+    criticalRange:
+      max: 442
+    gender: male
+    interpretation:
+      normal: 肾功能正常
+      high: 肾功能异常,可能提示肾功能不全
+
+  - id: lab-creatinine-female
+    name: 血肌酐
+    unit: μmol/L
+    normalRange:
+      min: 41
+      max: 73
+    criticalRange:
+      max: 354
+    gender: female
+    interpretation:
+      normal: 肾功能正常
+      high: 肾功能异常,可能提示肾功能不全
+
+  - id: lab-bun
+    name: 尿素氮
+    unit: mmol/L
+    normalRange:
+      min: 2.9
+      max: 8.2
+    criticalRange:
+      max: 35.7
+    gender: all
+    interpretation:
+      low: 尿素氮偏低(较少见)
+      normal: 正常
+      high: 升高,可能提示肾功能不全、高蛋白饮食或脱水
+
+  # 血糖血脂
+  - id: lab-glucose
+    name: 空腹血糖
+    unit: mmol/L
+    normalRange:
+      min: 3.9
+      max: 6.1
+    criticalRange:
+      min: 2.8
+      max: 16.7
+    gender: all
+    interpretation:
+      low: 低血糖
+      normal: 血糖正常
+      high: 血糖升高,可能提示糖尿病或糖耐量异常
+
+  - id: lab-total-cholesterol
+    name: 总胆固醇
+    unit: mmol/L
+    normalRange:
+      max: 5.2
+    gender: all
+    interpretation:
+      normal: 胆固醇正常
+      high: 高胆固醇血症
+
+  - id: lab-ldl
+    name: 低密度脂蛋白胆固醇
+    unit: mmol/L
+    normalRange:
+      max: 3.4
+    gender: all
+    interpretation:
+      normal: LDL-C正常
+      high: LDL-C升高,心血管疾病风险增加
+
+  - id: lab-triglycerides
+    name: 甘油三酯
+    unit: mmol/L
+    normalRange:
+      max: 1.7
+    gender: all
+    interpretation:
+      normal: 甘油三酯正常
+      high: 甘油三酯升高
+
+  # 电解质
+  - id: lab-potassium
+    name: 血钾
+    unit: mmol/L
+    normalRange:
+      min: 3.5
+      max: 5.3
+    criticalRange:
+      min: 2.5
+      max: 6.5
+    gender: all
+    interpretation:
+      low: 低钾血症,可能导致心律失常、肌无力
+      normal: 血钾正常
+      high: 高钾血症,可能导致严重心律失常
+
+  - id: lab-sodium
+    name: 血钠
+    unit: mmol/L
+    normalRange:
+      min: 137
+      max: 147
+    criticalRange:
+      min: 120
+      max: 160
+    gender: all
+    interpretation:
+      low: 低钠血症
+      normal: 血钠正常
+      high: 高钠血症
+
+  # 凝血功能
+  - id: lab-inr
+    name: 国际标准化比值
+    unit: ""
+    normalRange:
+      min: 0.8
+      max: 1.2
+    criticalRange:
+      max: 5.0
+    gender: all
+    interpretation:
+      normal: 凝血功能正常
+      high: 凝血功能异常,出血风险增加(华法林治疗目标范围通常2.0-3.0)
